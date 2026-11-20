@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Additives 5.0</title>
+<meta name="description" content="Food Additives 5.0: rebuilt from scratch on official evaluations and independent studies. What changed and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7dcc4; --page: #fbf1e8; --card: #ffffff; --ink: #231f1c; --muted: #6f625a;
+    --accent: #e8743b; --accent-ink: #ffffff; --chip: #f1e1d2; --stamp: rgba(35, 31, 28, .08);
+    --green: #3f8a62; --shadow: 0 1px 2px rgba(60, 35, 20, .06), 0 6px 18px rgba(60, 35, 20, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #2a211b; --page: #1d1714; --card: #2c241f; --ink: #f6ece4; --muted: #c2b2a6;
+      --accent: #f08a52; --accent-ink: #1d1714; --chip: #3a2f28; --stamp: rgba(255, 255, 255, .06);
+      --green: #7cc59b; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #2a211b; --page: #1d1714; --card: #2c241f; --ink: #f6ece4; --muted: #c2b2a6;
+    --accent: #f08a52; --accent-ink: #1d1714; --chip: #3a2f28; --stamp: rgba(255, 255, 255, .06);
+    --green: #7cc59b; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.6 Outfit, system-ui, sans-serif; }
+  [data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; }
+  header { position: relative; overflow: hidden; background: var(--bg); padding: 20px 16px 72px; border-radius: 0 0 32px 32px; }
+  .stamps span { position: absolute; border: 2px solid var(--stamp); color: var(--stamp); border-radius: 8px;
+    padding: 2px 8px; font-weight: 800; font-size: 14px; transform: rotate(var(--r)); user-select: none; }
+  .wrap { max-width: 760px; margin: 0 auto; position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+  .top a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .switch { display: flex; background: var(--chip); border-radius: 999px; padding: 3px; }
+  .switch button { border: 0; background: transparent; color: var(--ink); font: 600 14px Outfit, sans-serif; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--card); box-shadow: var(--shadow); }
+  .kicker { color: var(--accent); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; margin: 0; }
+  h1 { margin: 6px 0 0; font-size: clamp(32px, 7vw, 50px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  .lead { margin: 14px 0 0; font-size: 19px; color: var(--muted); }
+  main { padding: 0 16px 48px; margin-top: -40px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 26px; font-weight: 800; margin: 0 0 10px; line-height: 1.2; }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  p { margin: 0 0 12px; }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  .stat { background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: 32px; line-height: 1; font-weight: 800; color: var(--accent); }
+  .stat span { display: block; margin-top: 6px; font-size: 15px; color: var(--muted); line-height: 1.35; }
+  ul.list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  ul.list li { background: var(--card); border-radius: 14px; padding: 12px 14px 12px 42px; position: relative; box-shadow: var(--shadow); }
+  ul.list li::before { content: "✓"; position: absolute; left: 14px; top: 11px; font-weight: 800; color: var(--green); }
+  .two { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  .bars { display: inline-flex; gap: 3px; align-items: flex-end; vertical-align: -2px; margin-right: 6px; }
+  .bars i { display: block; width: 6px; border-radius: 2px; background: var(--chip); }
+  .bars i:nth-child(1) { height: 8px; } .bars i:nth-child(2) { height: 12px; } .bars i:nth-child(3) { height: 16px; } .bars i:nth-child(4) { height: 20px; }
+  .bars.on i:nth-child(-n+2) { background: var(--accent); }
+  .who { border-left: 6px solid var(--accent); }
+  .who h3 { margin: 0 0 6px; font-size: 20px; }
+  .badge { display: inline-block; background: var(--ink); color: var(--page); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+  footer { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; color: var(--muted); font-size: 15px; }
+  footer a, main a { color: var(--ink); }
+  .cta { display: inline-block; margin-top: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; border-radius: 999px; padding: 12px 22px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="stamps" aria-hidden="true">
+    <span style="top:70px;right:6%;--r:8deg">E330</span>
+    <span style="bottom:34px;left:8%;--r:-6deg">E120</span>
+    <span style="bottom:52px;right:26%;--r:5deg">E471</span>
+  </div>
+  <div class="wrap">
+    <div class="top">
+      <a href="../">insanyya Apps</a>
+      <div class="switch" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+    <p class="kicker">Food Additives 5.0</p>
+    <h1 lang="en">We rebuilt the app from scratch. Here's why.</h1>
+    <h1 lang="fr">Nous avons reconstruit l'application. Voici pourquoi.</h1>
+    <p class="lead" lang="en">Every additive now shows what official safety bodies concluded, what independent studies found, and where each fact comes from. Here is everything that changed, the ads included.</p>
+    <p class="lead" lang="fr">Chaque additif montre maintenant ce que les autorités de sécurité ont conclu, ce que les études indépendantes ont trouvé, et d'où vient chaque information. Voici tout ce qui a changé, publicités comprises.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="num">01</span><span lang="en">Why we started again</span><span lang="fr">Pourquoi tout recommencer</span></h2>
+    <div class="card">
+      <p lang="en">The old app gave each additive a colour. Many of you trusted it for years, and we are grateful. But those colours came from mixed sources, without references, and some were out of date. We could not show <em>why</em> an additive was red or green.</p>
+      <p lang="fr">L'ancienne application donnait une couleur à chaque additif. Beaucoup d'entre vous lui ont fait confiance pendant des années, et nous vous en remercions. Mais ces couleurs venaient de sources mélangées, sans références, et certaines n'étaient plus à jour. Nous ne pouvions pas montrer <em>pourquoi</em> un additif était rouge ou vert.</p>
+      <p lang="en" style="margin:0">So we threw the old data away and rebuilt it, one additive at a time, from the original documents.</p>
+      <p lang="fr" style="margin:0">Alors nous avons mis l'ancienne base de côté et tout reconstruit, additif par additif, à partir des documents d'origine.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span><span lang="en">The research, in numbers</span><span lang="fr">Le travail de recherche, en chiffres</span></h2>
+    <div class="stats">
+      <div class="stat"><b>340</b><span lang="en">additives: every one authorised in the EU today</span><span lang="fr">additifs : tous ceux autorisés dans l'UE aujourd'hui</span></div>
+      <div class="stat"><b>458</b><span lang="en">official evaluations read (EFSA, JECFA/WHO…)</span><span lang="fr">évaluations officielles lues (EFSA, JECFA/OMS…)</span></div>
+      <div class="stat"><b>227</b><span lang="en">independent studies, on 96 additives</span><span lang="fr">études indépendantes, sur 96 additifs</span></div>
+      <div class="stat"><b>96</b><span lang="en">documented cases of rules not followed, on 40 additives</span><span lang="fr">cas documentés de règles non respectées, sur 40 additifs</span></div>
+      <div class="stat"><b>493</b><span lang="en">sources, from 88 publishers, each one linked</span><span lang="fr">sources, de 88 éditeurs, chacune citée</span></div>
+      <div class="stat"><b>12</b><span lang="en">languages for additive names, from official lists</span><span lang="fr">langues pour les noms d'additifs, d'après les listes officielles</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span><span lang="en">We looked everywhere</span><span lang="fr">Nous avons cherché partout</span></h2>
+    <ul class="list">
+      <li lang="en"><b>EU law</b>: the official list of authorised additives, their conditions of use and their official names in each language.</li>
+      <li lang="fr"><b>Le droit européen</b> : la liste officielle des additifs autorisés, leurs conditions d'emploi et leurs noms officiels dans chaque langue.</li>
+      <li lang="en"><b>EFSA</b> (European Food Safety Authority) and <b>JECFA</b> (the joint FAO/WHO expert committee): every opinion we could find, with its year and its conclusion.</li>
+      <li lang="fr"><b>L'EFSA</b> (Autorité européenne de sécurité des aliments) et le <b>JECFA</b> (comité d'experts FAO/OMS) : tous les avis que nous avons pu trouver, avec leur année et leur conclusion.</li>
+      <li lang="en"><b>Independent science</b>: human studies first, then trials, meta-analyses and lab work, published in journals such as The Lancet, BMJ, Nature and Gastroenterology. For each study we show its type, its size and <b>who paid for it</b>.</li>
+      <li lang="fr"><b>La science indépendante</b> : d'abord les études chez l'humain, puis les essais, méta-analyses et travaux de laboratoire, publiés notamment dans The Lancet, le BMJ, Nature et Gastroenterology. Pour chaque étude, nous indiquons son type, sa taille et <b>qui l'a financée</b>.</li>
+      <li lang="en"><b>Real-world checks</b>: EU food alerts (RASFF), national food-safety agencies and test results, where additives were found above the limit or where they are not allowed.</li>
+      <li lang="fr"><b>Les contrôles sur le terrain</b> : les alertes alimentaires européennes (RASFF), les agences nationales de sécurité des aliments et leurs analyses, quand un additif a été trouvé au-delà de la limite ou là où il est interdit.</li>
+      <li lang="en"><b>Real products</b>: we tested the new engine on real labels and compared it with Open Food Facts. It even found additives the database had missed.</li>
+      <li lang="fr"><b>De vrais produits</b> : nous avons testé le nouveau moteur sur de vraies étiquettes et l'avons comparé à Open Food Facts. Il a même trouvé des additifs que la base avait manqués.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span><span lang="en">Two clear answers for every additive</span><span lang="fr">Deux réponses claires pour chaque additif</span></h2>
+    <div class="two">
+      <div class="card"><p style="margin:0" lang="en"><span class="bars on"><i></i><i></i><i></i><i></i></span><b>The official level</b>: what safety bodies concluded, from "No known effect" to "Avoid". Tap it to see which evaluation says so, and when.</p>
+        <p style="margin:0" lang="fr"><span class="bars on"><i></i><i></i><i></i><i></i></span><b>Le niveau officiel</b> : ce que les autorités ont conclu, de « Aucun effet connu » à « À éviter ». Touchez-le pour voir quelle évaluation le dit, et quand.</p></div>
+      <div class="card"><p style="margin:0" lang="en"><b>What studies say</b>: when independent research disagrees with the officials, we tell you, and we name the studies. When it doesn't, we say that too.</p>
+        <p style="margin:0" lang="fr"><b>Ce que disent les études</b> : quand la recherche indépendante ne dit pas la même chose que les autorités, nous vous le disons, et nous citons les études. Quand elle est d'accord, nous le disons aussi.</p></div>
+    </div>
+    <p lang="en" style="margin-top:12px">Some additives changed colour compared with the old app. That is not a mistake: they now follow the evidence. Aluminium-based additives, for example, are now at <b>Avoid</b>, because officials found children can exceed the safe intake and several independent teams report harm.</p>
+    <p lang="fr" style="margin-top:12px">Certains additifs ont changé de couleur par rapport à l'ancienne application. Ce n'est pas une erreur : ils suivent maintenant les preuves. Les additifs à base d'aluminium, par exemple, sont maintenant à <b>À éviter</b>, car les autorités ont constaté que les enfants peuvent dépasser la dose sûre et plusieurs équipes indépendantes rapportent des effets néfastes.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span><span lang="en">Why 340 and not 650?</span><span lang="fr">Pourquoi 340 et pas 650 ?</span></h2>
+    <div class="card">
+      <p lang="en">The old list had 665 entries. 163 of them were variants of the same additive (E100i, E100ii…): they are now one complete page each. 185 are not authorised in the EU today (some were banned years ago). The new list has all 340 additives authorised now, and each one is fully sourced. If a product lists a code that is not in it, the app tells you.</p>
+      <p lang="fr">L'ancienne liste comptait 665 entrées. 163 étaient des variantes d'un même additif (E100i, E100ii…) : elles forment maintenant une seule page complète. 185 ne sont pas autorisées dans l'UE aujourd'hui (certaines ont été interdites il y a des années). La nouvelle liste contient les 340 additifs autorisés aujourd'hui, chacun entièrement sourcé. Si un produit indique un code absent de la liste, l'application vous le signale.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span><span lang="en">What you can do now</span><span lang="fr">Ce que vous pouvez faire maintenant</span></h2>
+    <ul class="list">
+      <li lang="en"><b>Scan a barcode</b> and see every additive in the product, the most worrying first.</li>
+      <li lang="fr"><b>Scannez un code-barres</b> et voyez tous les additifs du produit, les plus préoccupants en premier.</li>
+      <li lang="en"><b>Photograph an ingredient list</b> or type it: it works even when the product is not in any database.</li>
+      <li lang="fr"><b>Photographiez une liste d'ingrédients</b> ou tapez-la : cela marche même quand le produit n'est dans aucune base.</li>
+      <li lang="en"><b>Your diets</b>: vegetarian, vegan, halal facts and more. See at a glance which additives fit.</li>
+      <li lang="fr"><b>Vos régimes</b> : végétarien, végan, informations halal et plus. Voyez d'un coup d'œil quels additifs conviennent.</li>
+      <li lang="en"><b>History, favourites and watched products</b>: we tell you when a product's recipe changes.</li>
+      <li lang="fr"><b>Historique, favoris et produits suivis</b> : nous vous prévenons quand la recette d'un produit change.</li>
+      <li lang="en"><b>Compare two additives</b> side by side (Premium).</li>
+      <li lang="fr"><b>Comparez deux additifs</b> côte à côte (Premium).</li>
+      <li lang="en"><b>Works offline</b>: all additive information is inside the app. A new design, light and dark.</li>
+      <li lang="fr"><b>Fonctionne hors ligne</b> : toutes les informations sur les additifs sont dans l'application. Un nouveau design, clair et sombre.</li>
+      <li lang="en"><b>Private</b>: no account, no login. Your history stays on your phone.</li>
+      <li lang="fr"><b>Privé</b> : pas de compte, pas de connexion. Votre historique reste sur votre téléphone.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span><span lang="en">Why there are ads now</span><span lang="fr">Pourquoi il y a maintenant des publicités</span></h2>
+    <div class="card">
+      <p lang="en">This work never stops: safety bodies publish new opinions, studies come out, rules change. Keeping the data right takes time every week. For years the app paid for itself only with the scan option. That is no longer enough to keep it accurate.</p>
+      <p lang="fr">Ce travail ne s'arrête jamais : les autorités publient de nouveaux avis, de nouvelles études paraissent, les règles changent. Garder les données justes demande du temps chaque semaine. Pendant des années, l'application ne vivait que de l'option de scan. Ce n'est plus suffisant pour la garder exacte.</p>
+      <p lang="en">So we chose the fairest model we could:</p>
+      <p lang="fr">Nous avons donc choisi le modèle le plus juste possible :</p>
+      <ul class="list">
+        <li lang="en">Reading every additive, with all its sources, stays <b>free, with no limit</b>.</li>
+        <li lang="fr">Consulter chaque additif, avec toutes ses sources, reste <b>gratuit et sans limite</b>.</li>
+        <li lang="en">Scanning is now free too: <b>3 scans a day</b>, and 3 more each time you choose to watch a short video.</li>
+        <li lang="fr">Le scan devient gratuit lui aussi : <b>3 scans par jour</b>, et 3 de plus à chaque fois que vous choisissez de regarder une courte vidéo.</li>
+        <li lang="en">Ads never appear inside an additive's page or a product's result.</li>
+        <li lang="fr">Les publicités n'apparaissent jamais dans la page d'un additif ni dans le résultat d'un produit.</li>
+        <li lang="en"><b>Premium</b> is one payment, not a subscription: no ads, unlimited scans, and everything unlocked. Every new user can try it free first.</li>
+        <li lang="fr"><b>Premium</b> se paie une seule fois, ce n'est pas un abonnement : pas de publicité, scans illimités, et tout est débloqué. Chaque nouvel utilisateur peut d'abord l'essayer gratuitement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span><span lang="en">If you were already with us</span><span lang="fr">Si vous étiez déjà avec nous</span></h2>
+    <div class="two">
+      <div class="card who">
+        <h3 lang="en">Long-time users</h3><h3 lang="fr">Utilisateurs de longue date</h3>
+        <p lang="en">The old app promised no ads. We keep that promise: <b>you will never see banners</b>. Before, scanning was paid only; now you get 3 free scans a day. And to thank you, <b>10 days of Premium are on us</b>.</p>
+        <p lang="fr">L'ancienne application promettait pas de publicité. Nous tenons cette promesse : <b>vous ne verrez jamais de bannières</b>. Avant, le scan était payant ; maintenant vous avez 3 scans gratuits par jour. Et pour vous remercier, <b>10 jours de Premium vous sont offerts</b>.</p>
+      </div>
+      <div class="card who">
+        <h3><span class="badge">FOUNDER</span></h3>
+        <p lang="en">You bought the scan option when the app was young. You made this rebuild possible. <b>Everything is unlocked for you, forever</b>: Premium, no ads, plus a Founder badge, a theme of your own and a special app icon.</p>
+        <p lang="fr">Vous avez acheté l'option de scan quand l'application était jeune. C'est grâce à vous que cette reconstruction a été possible. <b>Tout est débloqué pour vous, pour toujours</b> : Premium, aucune publicité, plus un badge Fondateur, un thème rien qu'à vous et une icône d'application spéciale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="text-align:center">
+      <p lang="en" style="margin-bottom:4px"><b>Thank you for trusting us.</b> Questions or a wrong result? Write to us.</p>
+      <p lang="fr" style="margin-bottom:4px"><b>Merci de votre confiance.</b> Une question ou un résultat faux ? Écrivez-nous.</p>
+      <a class="cta" href="mailto:insanyya.support@gmail.com">insanyya.support@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="../">insanyya Apps</a> · <a href="https://play.google.com/store/apps/details?id=com.app.mrschak.tab">Google Play</a>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function set(l) {
+      root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+      document.querySelectorAll('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      document.title = l === 'fr' ? 'Food Additives 5.0 : ce qui change' : 'Food Additives 5.0';
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var q = new URLSearchParams(location.search).get('lang');
+    set(q === 'fr' || q === 'en' ? q : saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'));
+    document.querySelectorAll('.switch button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>
